@@ -1,0 +1,4 @@
+<isset name="sitePref" value="${dw.system.Site.current.preferences.custom}" scope="page" />
+<isif condition="${sitePref.globalPayEnabled && sitePref.gpEnabledApplePay}">
+    <isapplepay class="apple-pay-pdp btn" sku="${product.id}"></isapplepay>
+</isif>

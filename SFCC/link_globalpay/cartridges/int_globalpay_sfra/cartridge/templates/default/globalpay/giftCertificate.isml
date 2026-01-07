@@ -1,0 +1,24 @@
+<div class="gift-certificates-redeemResult" id="gift-certificates-redeemResult">
+    <isif condition="${!empty(pdict.redeemedGiftCertificate)}">
+        <isset name="remainingAmount" value="${Number(pdict.redeemedGiftCertificate.remainingAmount)}" scope="page" />
+        <isset name="partialPayment" value="${pdict.redeemedGiftCertificate.partialPayment}" scope="page" />
+        <isif condition="${!empty(partialPayment)}">
+            <div class="gift-certificates-redeemResult-message" data-remove-gift-certificate-url="${URLUtils.url('GiftCertificates-RemoveGiftCertificate')}">
+                <span class="gift-certificates-redeemResult-message-text">
+                    ${Resource.msgf('message.gift.partial.remaining', 'globalPay', null, remainingAmount.toFixed(2))}
+                </span>
+                <span class="gift-certificates-redeemResult-close" aria-label="${Resource.msg('label.close', 'globalPay', null)}">&times;</span>
+            </div>
+        <iselse>
+            <div class="gift-certificates-redeemResult-message" data-remove-gift-certificate-url="${URLUtils.url('GiftCertificates-RemoveGiftCertificate')}">
+                <span class="gift-certificates-redeemResult-message-text">
+                    ${Resource.msg('message.gift.certificate.applied.success', 'globalPay', null)}
+                </span>
+                <span class="gift-certificates-redeemResult-close" aria-label="${Resource.msg('label.close', 'globalPay', null)}">&times;</span>
+            </div>
+        </isif>
+    </isif>
+</div>
+<!-- For Balance Inquiry -->
+<div class="gift-certificates-balanceResult" id="gift-certificates-balanceResult">
+</div>

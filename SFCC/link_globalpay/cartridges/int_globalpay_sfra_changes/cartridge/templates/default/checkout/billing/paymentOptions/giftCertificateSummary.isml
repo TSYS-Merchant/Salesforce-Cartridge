@@ -1,0 +1,6 @@
+<div class="gift-certificate-type">
+    <span>${payment.paymentMethod == 'GIFT_CERTIFICATE' ? 'Gift Certificate' : payment.paymentMethod}</span>
+</div>
+<div class="gift-certificate-number">
+    ${payment.maskedGiftCertificateCode}
+</div>

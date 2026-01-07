@@ -1,0 +1,2 @@
+<isset name="cayanCheckoutScript" value="${!empty(pdict.cayanCheckoutScript) ? pdict.cayanCheckoutScript : ''}" scope="page">
+<script src="${cayanCheckoutScript}"></script>

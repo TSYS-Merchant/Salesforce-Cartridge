@@ -1,0 +1,623 @@
+<wsdl:definitions xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/"
+    xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/"
+    xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/"
+    xmlns:tns="http://schemas.merchantwarehouse.com/merchantware/46/Reports/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:s1="http://merchantware.net/SoapExtensionPoint.xsd"
+    xmlns:s="http://www.w3.org/2001/XMLSchema"
+    xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/"
+    xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    targetNamespace="http://schemas.merchantwarehouse.com/merchantware/46/Reports/">
+    <wsdl:types>
+        <s:schema elementFormDefault="qualified"
+            targetNamespace="http://schemas.merchantwarehouse.com/merchantware/46/Reports/">
+            <s:import namespace="http://merchantware.net/SoapExtensionPoint.xsd" />
+            <s:element name="TransactionsByDate">
+                <s:complexType>
+                    <s:sequence>
+                        <s:element minOccurs="0" maxOccurs="1" name="Credentials"
+                            type="tns:MerchantCredentials" />
+                        <s:element minOccurs="0" maxOccurs="1" name="Request"
+                            type="tns:TransactionsByDateRequest" />
+                    </s:sequence>
+                </s:complexType>
+            </s:element>
+            <s:complexType name="MerchantCredentials">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="MerchantName" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="MerchantSiteId" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="MerchantKey" type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="TransactionsByDateRequest">
+                <s:sequence>
+                    <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime" />
+                    <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime" />
+                    <s:element minOccurs="0" maxOccurs="1" name="InvoiceNumber" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="AuthorizationCode" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="RegisterNumber" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="VaultToken" type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:element name="TransactionsByDateResponse">
+                <s:complexType>
+                    <s:sequence>
+                        <s:element minOccurs="0" maxOccurs="1" name="TransactionsByDateResult"
+                            type="tns:ArrayOfTransactionReference" />
+                    </s:sequence>
+                </s:complexType>
+            </s:element>
+            <s:complexType name="ArrayOfTransactionReference">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="unbounded" name="TransactionReference"
+                        nillable="true" type="tns:TransactionReference" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="TransactionReference">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="ExtensionPoint"
+                        type="s1:SoapExtensionPointType" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Amount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ApprovalStatus" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="AuthorizationCode" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Cardholder" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CardNumber" type="s:string" />
+                    <s:element minOccurs="1" maxOccurs="1" name="PaymentType" type="s:int" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="InvoiceNumber" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="MerchantTransactionId"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Token" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TransactionDate" type="s:dateTime" />
+                    <s:element minOccurs="1" maxOccurs="1" name="TransactionType" type="s:int" />
+                    <s:element minOccurs="0" maxOccurs="1" name="BatchNumber" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="EbtBasisType" type="s:int" />
+                    <s:element minOccurs="0" maxOccurs="1" name="OriginalToken" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="VaultToken" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="MerchantVaultTokenReference"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="NameOnCheck" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TransitNumber" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="AccountNumber" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CheckNumber" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CheckStatus" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="FundingStatus" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="DepositDate" type="s:dateTime" />
+                    <s:element minOccurs="0" maxOccurs="1" name="AuthorizationType" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="SurchargeAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Rfmiq" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CardBin" type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:element name="DetailedTransactionLookup">
+                <s:complexType>
+                    <s:sequence>
+                        <s:element minOccurs="0" maxOccurs="1" name="Credentials"
+                            type="tns:MerchantCredentials" />
+                        <s:element minOccurs="0" maxOccurs="1" name="Request"
+                            type="tns:TransactionLookupRequest" />
+                    </s:sequence>
+                </s:complexType>
+            </s:element>
+            <s:complexType name="TransactionLookupRequest">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="Token" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="MerchantTransactionId"
+                        type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:element name="DetailedTransactionLookupResponse">
+                <s:complexType>
+                    <s:sequence>
+                        <s:element minOccurs="0" maxOccurs="1"
+                            name="DetailedTransactionLookupResult"
+                            type="tns:DetailedTransactionReference" />
+                    </s:sequence>
+                </s:complexType>
+            </s:element>
+            <s:complexType name="DetailedTransactionReference">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="ExtensionPoint"
+                        type="s1:SoapExtensionPointType" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ApprovalCode" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ApprovalStatus" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="AuthorizationAmount"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="AvsResponse" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="BatchNumber" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Cardholder" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CashBackAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CardNumber" type="s:string" />
+                    <s:element minOccurs="1" maxOccurs="1" name="PaymentType" type="s:int" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ConvenienceAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CustomerId" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CvvResponse" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="DiscountAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ExpirationDate" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="HostReference" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="InvoiceNumber" type="s:string" />
+                    <s:element minOccurs="1" maxOccurs="1" name="IsTransactionAdjusted"
+                        type="s:boolean" />
+                    <s:element minOccurs="1" maxOccurs="1" name="IsTransactionCaptured"
+                        type="s:boolean" />
+                    <s:element minOccurs="1" maxOccurs="1" name="IsTransactionVoided"
+                        type="s:boolean" />
+                    <s:element minOccurs="1" maxOccurs="1" name="IsTransactionSettled"
+                        type="s:boolean" />
+                    <s:element minOccurs="0" maxOccurs="1" name="MerchantTransactionId"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="OriginalToken" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="PostalCode" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="PurchaseOrderNumber"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="RegisterNumber" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="StreetAddress" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="SupportedActions"
+                        type="tns:SupportedActions" />
+                    <s:element minOccurs="0" maxOccurs="1" name="SurchargeAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TaxAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TipAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Token" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TotalAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TransactionDate" type="s:dateTime" />
+                    <s:element minOccurs="1" maxOccurs="1" name="TransactionType" type="s:int" />
+                    <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="HealthCareAmounts"
+                        type="tns:HealthCareAmounts" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Emv" type="tns:Emv" />
+                    <s:element minOccurs="0" maxOccurs="1" name="EntryMode" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="FsaCard" nillable="true"
+                        type="s:boolean" />
+                    <s:element minOccurs="0" maxOccurs="1" name="FraudScoring"
+                        type="tns:FraudScoring" />
+                    <s:element minOccurs="0" maxOccurs="1" name="EbtBasisType" type="s:int" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Rfmiq" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Invoice" type="tns:Invoice" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CustomerEmailAddress"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="MultipleClearing"
+                        type="tns:MultipleClearing" />
+                    <s:element minOccurs="0" maxOccurs="1" name="VaultToken" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="MerchantVaultTokenReference"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CheckData"
+                        type="tns:CheckReportingData" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CheckImages" type="tns:CheckImages" />
+                    <s:element minOccurs="0" maxOccurs="1" name="RecurringCheck" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CheckStatus" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="FundingStatus" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="DepositDate" type="s:dateTime" />
+                    <s:element minOccurs="0" maxOccurs="1" name="AchChangeLog"
+                        type="tns:ArrayOfAuditChange" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CardBin" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="AuthorizationType" type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="SupportedActions">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="AdjustmentToken" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CaptureToken" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="RefundMaxAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="RefundToken" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="VoidToken" type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="HealthCareAmounts">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="CopayAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ClinicalAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="DentalAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="HealthCareTotalAmount"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="PrescriptionAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="VisionAmount" type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="Emv">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="ApplicationInformation"
+                        type="tns:ApplicationInformation" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ApplicationCryptogram"
+                        type="tns:ApplicationCryptogram" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CvmResults" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="IssuerApplicationData"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TerminalVerificationResults"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="UnpredictableNumber"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="PosEntryMode" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TerminalInformation"
+                        type="tns:TerminalInformation" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TransactionInformation"
+                        type="tns:TransactionInformation" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CryptogramInformationData"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="PinStatement" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CvmMethod" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="IssuerActionCodeDefault"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="IssuerActionCodeDenial"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="IssuerActionCodeOnline"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="AuthorizationResponseCode"
+                        type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="ApplicationInformation">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="Aid" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ApplicationLabel" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ApplicationExpiryDate"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ApplicationEffectiveDate"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ApplicationInterchangeProfile"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ApplicationVersionNumber"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ApplicationTransactionCounter"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ApplicationUsageControl"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ApplicationPreferredName"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ApplicationDisplayName"
+                        type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="ApplicationCryptogram">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="CryptogramType" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Cryptogram" type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="TerminalInformation">
+                <s:sequence>
+                    <s:element minOccurs="1" maxOccurs="1" name="TerminalType" type="s:int" />
+                    <s:element minOccurs="0" maxOccurs="1" name="IfdSerialNumber" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TerminalCountryCode"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TerminalID" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TerminalActionCodeDefault"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TerminalActionCodeDenial"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TerminalActionCodeOnline"
+                        type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="TransactionInformation">
+                <s:sequence>
+                    <s:element minOccurs="1" maxOccurs="1" name="TransactionType" type="s:int" />
+                    <s:element minOccurs="1" maxOccurs="1" name="TransactionCurrencyCode"
+                        type="s:int" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TransactionStatusInformation"
+                        type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="FraudScoring">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="ExternalReference" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Recommendation" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Score" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="Invoice">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="TaxIndicator" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ProductDescription" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="DiscountAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ShippingAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="DutyAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="DestinationPostalCode"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="DestinationCountryCode"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ShipFromPostalCode" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="AlternateTaxAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="AlternateTaxRate" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="LineItems"
+                        type="tns:ArrayOfLineItem" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="ArrayOfLineItem">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="unbounded" name="LineItem" nillable="true"
+                        type="tns:LineItem" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="LineItem">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="CommodityCode" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Upc" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Quantity" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="UnitOfMeasure" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="UnitCost" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="DiscountAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TotalAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TaxAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ExtendedAmount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="DebitOrCreditIndicator"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="NetOrGrossIndicator"
+                        type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="MultipleClearing">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="SequenceNumber" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="SequenceCount" type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="CheckReportingData">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="Check"
+                        type="tns:CheckReportingInformation" />
+                    <s:element minOccurs="0" maxOccurs="1" name="PersonalData"
+                        type="tns:PersonalDataReportingInformation" />
+                    <s:element minOccurs="0" maxOccurs="1" name="HomeAddress"
+                        type="tns:HomeAddressReportingInformation" />
+                    <s:element minOccurs="0" maxOccurs="1" name="DriverLicense"
+                        type="tns:DriverLicenseReportingInformation" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="CheckReportingInformation">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="AccountType" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CheckType" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="NameOnCheck" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Amount" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TransitNumber" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="AccountNumber" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CheckNumber" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="MICR" type="s:boolean" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="PersonalDataReportingInformation">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="PhoneNumber" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="DateOfBirth" type="s:string" />
+                    <s:element minOccurs="1" maxOccurs="1" name="SocialSecurityNumber"
+                        nillable="true" type="s:boolean" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="HomeAddressReportingInformation">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="StreetAddress1" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="StreetAddress2" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="City" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="State" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="PostalCode" type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="DriverLicenseReportingInformation">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="Number" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="State" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CourtesyCardNumber" type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="CheckImages">
+                <s:sequence>
+                    <s:element minOccurs="1" maxOccurs="1" name="Front" type="s:boolean" />
+                    <s:element minOccurs="1" maxOccurs="1" name="Back" type="s:boolean" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="ArrayOfAuditChange">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="unbounded" name="Change" nillable="true"
+                        type="tns:AuditChange" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="AuditChange">
+                <s:sequence>
+                    <s:element minOccurs="1" maxOccurs="1" name="ChangeDate" type="s:dateTime" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ChangeType" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CurrentValue" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="PreviousValue" type="s:string" />
+                </s:sequence>
+            </s:complexType>
+            <s:element name="AchReturnSearch">
+                <s:complexType>
+                    <s:sequence>
+                        <s:element minOccurs="0" maxOccurs="1" name="Credentials"
+                            type="tns:MerchantCredentials" />
+                        <s:element minOccurs="0" maxOccurs="1" name="Request"
+                            type="tns:AchReturnSearchRequest" />
+                    </s:sequence>
+                </s:complexType>
+            </s:element>
+            <s:complexType name="AchReturnSearchRequest">
+                <s:sequence>
+                    <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime" />
+                    <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime" />
+                </s:sequence>
+            </s:complexType>
+            <s:element name="AchReturnSearchResponse">
+                <s:complexType>
+                    <s:sequence>
+                        <s:element minOccurs="0" maxOccurs="1" name="AchReturnSearchResult"
+                            type="tns:ArrayOfAchReturn" />
+                    </s:sequence>
+                </s:complexType>
+            </s:element>
+            <s:complexType name="ArrayOfAchReturn">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="unbounded" name="AchReturn" nillable="true"
+                        type="tns:AchReturn" />
+                </s:sequence>
+            </s:complexType>
+            <s:complexType name="AchReturn">
+                <s:sequence>
+                    <s:element minOccurs="0" maxOccurs="1" name="ExtensionPoint"
+                        type="s1:SoapExtensionPointType" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ApprovalCode" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ApprovalStatus" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="Token" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="OriginalToken" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="RegisterNumber" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="MerchantTransactionId"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="InvoiceNumber" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CustomerCode" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="PurchaseOrderNumber"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="EntryMode" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="TransactionDate" type="s:dateTime" />
+                    <s:element minOccurs="1" maxOccurs="1" name="TransactionType" nillable="true"
+                        type="s:int" />
+                    <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="VaultToken" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="MerchantVaultTokenReference"
+                        type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CheckData"
+                        type="tns:CheckReportingData" />
+                    <s:element minOccurs="0" maxOccurs="1" name="RecurringCheck" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="CheckStatus" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="FundingStatus" type="s:string" />
+                    <s:element minOccurs="0" maxOccurs="1" name="DepositDate" type="s:dateTime" />
+                    <s:element minOccurs="0" maxOccurs="1" name="AchChangeLog"
+                        type="tns:ArrayOfAuditChange" />
+                </s:sequence>
+            </s:complexType>
+        </s:schema>
+        <xs:schema xmlns:tns="http://merchantware.net/SoapExtensionPoint.xsd"
+            xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+            targetNamespace="http://merchantware.net/SoapExtensionPoint.xsd">
+            <xs:element name="SoapExtensionPointElement" type="tns:SoapExtensionPointType" />
+                <xs:complexType name="SoapExtensionPointType">
+                <xs:sequence>
+                    <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+                </xs:sequence>
+            </xs:complexType>
+        </xs:schema>
+    </wsdl:types>
+    <wsdl:message name="TransactionsByDateSoapIn">
+        <wsdl:part name="parameters" element="tns:TransactionsByDate" />
+    </wsdl:message>
+    <wsdl:message name="TransactionsByDateSoapOut">
+        <wsdl:part name="parameters" element="tns:TransactionsByDateResponse" />
+    </wsdl:message>
+    <wsdl:message name="DetailedTransactionLookupSoapIn">
+        <wsdl:part name="parameters" element="tns:DetailedTransactionLookup" />
+    </wsdl:message>
+    <wsdl:message name="DetailedTransactionLookupSoapOut">
+        <wsdl:part name="parameters" element="tns:DetailedTransactionLookupResponse" />
+    </wsdl:message>
+    <wsdl:message name="AchReturnSearchSoapIn">
+        <wsdl:part name="parameters" element="tns:AchReturnSearch" />
+    </wsdl:message>
+    <wsdl:message name="AchReturnSearchSoapOut">
+        <wsdl:part name="parameters" element="tns:AchReturnSearchResponse" />
+    </wsdl:message>
+    <wsdl:portType name="ReportingSoap">
+        <wsdl:operation name="TransactionsByDate">
+            <wsdl:input message="tns:TransactionsByDateSoapIn" />
+            <wsdl:output message="tns:TransactionsByDateSoapOut" />
+        </wsdl:operation>
+        <wsdl:operation name="DetailedTransactionLookup">
+            <wsdl:input message="tns:DetailedTransactionLookupSoapIn" />
+            <wsdl:output message="tns:DetailedTransactionLookupSoapOut" />
+        </wsdl:operation>
+        <wsdl:operation name="AchReturnSearch">
+            <wsdl:input message="tns:AchReturnSearchSoapIn" />
+            <wsdl:output message="tns:AchReturnSearchSoapOut" />
+        </wsdl:operation>
+    </wsdl:portType>
+    <wsdl:portType name="ReportingHttpPost" />
+    <wsdl:binding name="ReportingSoap" type="tns:ReportingSoap">
+        <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+        <wsdl:operation name="TransactionsByDate">
+            <soap:operation
+                soapAction="http://schemas.merchantwarehouse.com/merchantware/46/Reports/TransactionsByDate"
+                style="document" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="DetailedTransactionLookup">
+            <soap:operation
+                soapAction="http://schemas.merchantwarehouse.com/merchantware/46/Reports/DetailedTransactionLookup"
+                style="document" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="AchReturnSearch">
+            <soap:operation
+                soapAction="http://schemas.merchantwarehouse.com/merchantware/46/Reports/AchReturnSearch"
+                style="document" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:binding name="ReportingSoap12" type="tns:ReportingSoap">
+        <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+        <wsdl:operation name="TransactionsByDate">
+            <soap12:operation
+                soapAction="http://schemas.merchantwarehouse.com/merchantware/46/Reports/TransactionsByDate"
+                style="document" />
+            <wsdl:input>
+                <soap12:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="DetailedTransactionLookup">
+            <soap12:operation
+                soapAction="http://schemas.merchantwarehouse.com/merchantware/46/Reports/DetailedTransactionLookup"
+                style="document" />
+            <wsdl:input>
+                <soap12:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="AchReturnSearch">
+            <soap12:operation
+                soapAction="http://schemas.merchantwarehouse.com/merchantware/46/Reports/AchReturnSearch"
+                style="document" />
+            <wsdl:input>
+                <soap12:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:binding name="ReportingHttpPost" type="tns:ReportingHttpPost">
+        <http:binding verb="POST" />
+    </wsdl:binding>
+    <wsdl:service name="Reporting">
+        <wsdl:port name="ReportingSoap" binding="tns:ReportingSoap">
+            <soap:address
+                location="https://ps1.merchantware.net/Merchantware/ws/TransactionHistory/v46/Reporting.asmx" />
+        </wsdl:port>
+        <wsdl:port name="ReportingSoap12" binding="tns:ReportingSoap12">
+            <soap12:address
+                location="https://ps1.merchantware.net/Merchantware/ws/TransactionHistory/v46/Reporting.asmx" />
+        </wsdl:port>
+        <wsdl:port name="ReportingHttpPost" binding="tns:ReportingHttpPost">
+            <http:address
+                location="https://ps1.merchantware.net/Merchantware/ws/TransactionHistory/v46/Reporting.asmx" />
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>

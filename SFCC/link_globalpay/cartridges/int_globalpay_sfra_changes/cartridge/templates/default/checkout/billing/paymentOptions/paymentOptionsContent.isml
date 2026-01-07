@@ -1,0 +1,13 @@
+<isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption">
+    <isif condition="${paymentOption.ID === 'CREDIT_CARD'}">
+        <isinclude template="checkout/billing/paymentOptions/creditCardContent" />
+    </isif>
+    <iscomment> Custom Start : Global Pay Add Google Pay & Apple Pay Content </iscomment>
+    <isif condition="${paymentOption.ID === 'GOOGLE_PAY'}">
+        <isinclude template="googlePay/googlePayContent" />
+    </isif>
+    <isif condition="${paymentOption.ID === 'DW_APPLE_PAY'}">
+        <isinclude template="applePay/applePayContent" />
+    </isif>
+    <iscomment> Custom End : Global Pay Add Google Pay & Apple Pay Content </iscomment>
+</isloop>

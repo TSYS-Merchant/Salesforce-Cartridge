@@ -1,0 +1,42 @@
+<div class="row">
+    <div class="col-12">
+        <div class="form-group">
+
+            <input type="hidden" class="form-control gift-certificates-paymentmethod-field"
+                name="${pdict.forms.billingForm.paymentMethod.htmlName}" value="GIFT_CERTIFICATE">
+
+            <label for="gift-certificates">${Resource.msg('field.gift.certificate.code', 'globalPay', null)}</label>
+            <div class="row">
+                <div class="col-8">
+                    <input type="text" class="form-control gift-certificates-field" id="gift-certificates"
+                        name="gift-certificates"
+                        placeholder="${Resource.msg('placholder.gift.certificate.text.code.input', 'globalPay', null)}">
+                    <div class="gift-certificates-error">
+                        <span class="gift-certificates-missing-error d-none" id="missingGift-certificates"
+                            role="alert">${Resource.msg('error.missing.gift.certificate.code', 'globalPay', null)}</span>
+                        <span class="gift-certificates-error-message" id="invalidGift-certificates" role="alert"></span>
+                    </div>
+                </div>
+
+                <div class="col-2 gift-certificates-submit">
+                    <button type="submit" data-gift-certificate-url="${URLUtils.url('GiftCertificates-AddGift')}"
+                        class="btn btn-primary gift-certificates-btn">
+                        ${Resource.msg('button.gift.certificate.submit.code', 'globalPay', null)}
+                    </button>
+                </div>
+                <div class="col-2">
+                    <button type="button" class="btn btn-primary gift-balance-inquiry"
+                        data-balance-inquiry="${URLUtils.url('GiftCertificates-BalanceInquiry')}">
+                        ${Resource.msg('button.gift.certificate.balance.inquiry', 'globalPay', null)}
+                    </button>
+                </div>
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <isinclude template="globalpay/giftCertificate" />
+            </div>
+        </div>
+    </div>
+</div>

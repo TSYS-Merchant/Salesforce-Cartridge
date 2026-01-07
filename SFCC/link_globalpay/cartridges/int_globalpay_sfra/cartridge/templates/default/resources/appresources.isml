@@ -1,0 +1,9 @@
+<iscontent type="text/javascript" charset="UTF-8" compact="true"/>
+<isscript>
+    var ResourceHelpers = require('*/cartridge/scripts/helpers/resourceHelpers');
+</isscript>
+<script>
+    (function(){
+        window.Resources = <isprint value="${JSON.stringify(ResourceHelpers.getResources())}" encoding="off"/>;
+    }());
+</script>

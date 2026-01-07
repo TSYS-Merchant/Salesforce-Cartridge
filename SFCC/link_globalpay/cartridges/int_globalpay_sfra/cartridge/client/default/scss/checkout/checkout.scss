@@ -1,0 +1,33 @@
+@import "~base/checkout/checkout";
+@import "../components/creditCardField";
+
+
+.gift-certificates-redeemResult-message {
+    background:#fff;
+    min-height:30px; 
+    max-height:40px; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    position:relative; 
+    padding-right:32px; 
+    border-radius:6px; 
+    box-shadow:0 2px 8px rgba(14, 11, 11, 0.08);
+    font-size:13px; 
+    font-weight:500
+}
+
+.gift-certificates-message-text {
+    flex: 1;
+    text-align: center;
+}
+
+.gift-certificates-redeemResult-close {
+    position:absolute;
+    right:8px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    font-size:18px;
+    line-height:1;
+}

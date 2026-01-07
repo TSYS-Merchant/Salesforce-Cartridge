@@ -1,0 +1,44 @@
+{
+    "hooks": [
+        {
+            "name": "app.payment.processor.globalpay",
+            "script": "./cartridge/scripts/hooks/payment/processor/globalpay"
+        },
+        {
+            "name": "app.payment.form.processor.globalpay",
+            "script": "./cartridge/scripts/hooks/payment/processor/globalpay_form_processor"
+        },
+        {
+            "name": "app.globalpay.template.htmlHead",
+            "script": "./cartridge/scripts/hooks/htmlHead.js"
+        },
+        { 
+            "name": "app.payment.processor.basic_gift_certificate",
+            "script": "./cartridge/scripts/hooks/payment/processor/basic_gift_certificates"
+        },
+        { 
+            "name": "app.payment.form.processor.basic_gift_certificate",
+            "script": "./cartridge/scripts/hooks/payment/processor/basic_gift_certificate_form_processor"
+        },
+        {
+            "name": "dw.extensions.applepay.shippingMethodSelected",
+            "script": "./cartridge/scripts/hooks/payment/applePay"
+        },
+        {
+            "name": "dw.extensions.applepay.prepareBasket",
+            "script": "./cartridge/scripts/hooks/payment/applePay"
+        },
+        {
+            "name": "dw.extensions.applepay.paymentAuthorized.createOrder",
+            "script": "./cartridge/scripts/hooks/payment/applePay"
+        },
+        {
+            "name": "dw.extensions.applepay.paymentAuthorized.authorizeOrderPayment",
+            "script": "./cartridge/scripts/hooks/payment/applePay"
+        },
+        {
+            "name": "dw.extensions.applepay.paymentAuthorized.placeOrder",
+            "script": "./cartridge/scripts/hooks/payment/applePay"
+        }
+    ]
+}

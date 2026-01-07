@@ -1,0 +1,18 @@
+<div class="payment-details">
+    <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
+        <isif condition="${payment.paymentMethod === 'CREDIT_CARD'}">
+            <isinclude template="checkout/billing/paymentOptions/creditCardSummary" />
+        </isif>
+        <iscomment> Custom Start: Global Pay Implementation</iscomment>
+        <isif condition="${payment.paymentMethod === 'GOOGLE_PAY'}">
+            ${Resource.msg('payment.name', 'globalPay', null)}
+        </isif>
+        <isif condition="${payment.paymentMethod === 'GIFT_CERTIFICATE'}">
+            <isinclude template="checkout/billing/paymentOptions/giftCertificateSummary" />
+        </isif>
+        <isif condition="${payment.paymentMethod === 'DW_APPLE_PAY'}">
+            ${Resource.msg('applepay.payment.name', 'globalPay', null)}
+        </isif>
+        <iscomment> Custom End: Global Pay Implementation</iscomment>
+    </isloop>
+</div>

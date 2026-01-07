@@ -1,0 +1,28 @@
+{
+    "hooks": [
+        {
+            "name": "app.payment.processor.globalpay",
+            "script": "./payment/processor/globalpay"
+        },
+        { 
+            "name": "app.payment.processor.basic_gift_certificate",
+            "script": "./payment/processor/basic_gift_certificate"
+        },
+        {
+            "name": "dw.extensions.applepay.shippingMethodSelected",
+            "script": "./checkout/applepay"
+        },
+        {
+            "name": "dw.extensions.applepay.prepareBasket",
+            "script": "./checkout/applepay"
+        },
+        {
+            "name": "dw.extensions.applepay.paymentAuthorized.createOrder",
+            "script": "./checkout/applepay"
+        },
+        {
+            "name": "dw.extensions.applepay.paymentAuthorized.authorizeOrderPayment",
+            "script": "./checkout/applepay"
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+<isloop items="${pdict.certificates}" var="certificate">
+    <div class="gift-certificates-redeemResult-message"
+         data-payment-token="${certificate.token}"
+         data-order-remaining="${pdict.orderRemainingAmount}"
+         data-remove-gift-certificate-url="${certificate.removeGiftCertificateUrl}">
+        <span class="gift-certificates-message-text">
+            ${certificate.message.replace('XX', certificate.amount)}
+        </span>
+        <span class="gift-certificates-redeemResult-close" aria-label="Remove certificate">
+            &times;
+        </span>
+    </div>
+</isloop>

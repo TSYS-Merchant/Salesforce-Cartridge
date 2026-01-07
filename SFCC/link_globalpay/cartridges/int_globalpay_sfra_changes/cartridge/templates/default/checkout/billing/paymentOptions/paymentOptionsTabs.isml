@@ -1,0 +1,14 @@
+<isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption">
+    <isif condition="${paymentOption.ID === 'CREDIT_CARD'}">
+        <isinclude template="checkout/billing/paymentOptions/creditCardTab" />
+    </isif>
+    <iscomment> Custom Start : Global Pay Add Google Pay & Apple Pay Tab </iscomment>
+    <isset name="sitePref" value="${dw.system.Site.current.preferences.custom}" scope="page" />
+    <isif condition="${sitePref.globalPayEnabled && sitePref.gpEnabledGooglePay && paymentOption.ID === 'GOOGLE_PAY' && request.httpUserAgent.match(/Chrome/i)}">
+        <isinclude template="googlePay/googlePayTab" />
+    </isif>
+    <isif condition="${sitePref.globalPayEnabled && sitePref.gpEnabledApplePay && paymentOption.ID === 'DW_APPLE_PAY' && request.httpUserAgent.match(/Safari/i) && !request.httpUserAgent.match(/Chrome/i)}">
+        <isinclude template="applePay/applePayTab" />
+    </isif>
+    <iscomment> Custom End : Global Pay Add Google Pay & Apple Pay Tab </iscomment>
+</isloop>
